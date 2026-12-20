@@ -95,3 +95,9 @@ void LeeSuperBloque(EXT_SIMPLE_SUPERBLOCK *psup){
    printf("Primer bloque de datos: %d\n", psup->s_first_data_block);
    printf("Tamaño de bloque: %d\n", psup->s_block_size);
 }
+
+void GrabarSuperBloque(EXT_SIMPLE_SUPERBLOCK *ext_superblock, FILE *fich)
+{
+    fseek(fich, 0, SEEK_SET);
+    fwrite(ext_superblock, SIZE_BLOQUE, 1, fich);
+}
