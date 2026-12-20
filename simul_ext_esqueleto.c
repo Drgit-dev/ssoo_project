@@ -97,15 +97,28 @@ void LeeSuperBloque(EXT_SIMPLE_SUPERBLOCK *psup){
 }
 
 void GrabarSuperBloque(EXT_SIMPLE_SUPERBLOCK *ext_superblock, FILE *fich){
-    fseek(fich, 0, SEEK_SET);
-    fwrite(ext_superblock, SIZE_BLOQUE, 1, fich);
+   fseek(fich, 0, SEEK_SET);
+   fwrite(ext_superblock, SIZE_BLOQUE, 1, fich);
 }
 
 void GrabarDatos(EXT_DATOS *memdatos, FILE *fich){
    fseek(fich, 0, SEEK_SET);
-   fwrite(memdatos, SIZE_BLOQUE, 96, fich);
+   fwrite(memdatos, SIZE_BLOQUE, MAX_BLOQUES_DATOS, fich);
 }
 
 void Grabarinodosydirectorio(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos, FILE *fich){
+   fseek(fich, 2 * SIZE_BLOQUE, SEEK_SET);
+   fwrite(inodos, SIZE_BLOQUE, 1, fich);
+   fseek(fich, 3 * SIZE_BLOQUE, SEEK_SET);
+   fwrite(directorio, SIZE_BLOQUE, 1, fich);
+}
 
+void Printbytemaps(EXT_BYTE_MAPS *ext_bytemaps){
+   printf("Inodos: ");
+   for (int i = 0; i < MAX_INODOS; i++)
+      printf("%d", ext_bytemaps->bmap_inodos[i]);
+   printf("\nBloques: ");
+   for (int b = 0; b < MAX_BLOQUES_DATOS; b++)
+      printf("%d", ext_bytemaps->bmap_bloques[b]);
+   printf("\n");
 }
