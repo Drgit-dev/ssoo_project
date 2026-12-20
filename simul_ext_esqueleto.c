@@ -117,8 +117,19 @@ void Printbytemaps(EXT_BYTE_MAPS *ext_bytemaps){
    printf("Inodos: ");
    for (int i = 0; i < MAX_INODOS; i++)
       printf("%d", ext_bytemaps->bmap_inodos[i]);
-   printf("\nBloques: ");
+   printf("\n");
+   
+   printf("Bloques: ");
    for (int b = 0; b < MAX_BLOQUES_DATOS; b++)
       printf("%d", ext_bytemaps->bmap_bloques[b]);
    printf("\n");
 }
+
+int BuscaFich(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos, char *nombre){
+   for (int i = 0; i < MAX_FICHEROS; i++) {
+      if (directorio[i].dir_inodo != NULL_INODO && strcmp(directorio[i].dir_nfich, nombre) == 0)
+         return (int)directorio[i].dir_inodo;
+   }
+   return -1;
+}
+
