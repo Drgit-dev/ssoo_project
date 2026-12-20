@@ -142,3 +142,41 @@ void Directorio(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos){
       }
    }
 }
+
+int ComprobarComando(char *strcomando, char *orden, char *argumento1, char *argumento2){
+   char buf[LONGITUD_COMANDO];
+   strncpy(buf, strcomando, LONGITUD_COMANDO - 1);
+   buf[LONGITUD_COMANDO - 1] = '\0';
+
+   size_t len = strlen(buf);
+   while (len > 0 && (buf[len-1] == '\n' || buf[len-1] == '\r'))
+      buf[--len] = '\0';
+
+   orden[0] = argumento1[0] = argumento2[0] = '\0';
+
+   char *tok = strtok(buf, " \t");
+   if (!tok) return -1;
+   strncpy(orden, tok, LONGITUD_COMANDO - 1);
+
+   tok = strtok(NULL, " \t");
+   if (tok) strncpy(argumento1, tok, LONGITUD_COMANDO - 1);
+
+   tok = strtok(NULL, " \t");
+   if (tok) strncpy(argumento2, tok, LONGITUD_COMANDO - 1);
+
+   //validar comandos
+
+
+   //printf("\n");
+   //return -1;  
+}
+
+int Renombrar(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos, char *nombreantiguo, char *nombrenuevo){
+   //buscar antiguo
+
+   //comprobar si el nombre existe
+   /*
+   strncpy(directorio[idx].dir_nfich, nombrenuevo, LEN_NFICH - 1);
+   directorio[idx].dir_nfich[LEN_NFICH - 1] = '\0';
+   */
+}
