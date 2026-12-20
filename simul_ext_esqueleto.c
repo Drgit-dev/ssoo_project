@@ -133,3 +133,12 @@ int BuscaFich(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos, char *nombre)
    return -1;
 }
 
+void Directorio(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos){
+   for (int i = 0; i < MAX_FICHEROS; i++) {
+      if (directorio[i].dir_inodo != NULL_INODO) {
+         unsigned short ino = directorio[i].dir_inodo;
+         unsigned int size = inodos->blq_inodos[ino].size_fichero;
+         printf("%s\t%u\t%u\n", directorio[i].dir_nfich, ino, size);
+      }
+   }
+}
