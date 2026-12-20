@@ -86,3 +86,12 @@ int main()
          }
      }
 }
+
+void LeeSuperBloque(EXT_SIMPLE_SUPERBLOCK *psup){
+   printf("Inodos: %d\n", psup->s_inodes_count);
+   printf("Bloques: %d\n", psup->s_blocks_count);
+   printf("Inodos libres: %d\n", psup->s_free_inodes_count);
+   printf("Bloques libres: %d\n", psup->s_free_blocks_count);
+   printf("Primer bloque de datos: %d\n", psup->s_first_data_block);
+   printf("Tamaño de bloque: %d\n", psup->s_block_size);
+}
