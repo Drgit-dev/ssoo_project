@@ -96,8 +96,16 @@ void LeeSuperBloque(EXT_SIMPLE_SUPERBLOCK *psup){
    printf("Tamaño de bloque: %d\n", psup->s_block_size);
 }
 
-void GrabarSuperBloque(EXT_SIMPLE_SUPERBLOCK *ext_superblock, FILE *fich)
-{
+void GrabarSuperBloque(EXT_SIMPLE_SUPERBLOCK *ext_superblock, FILE *fich){
     fseek(fich, 0, SEEK_SET);
     fwrite(ext_superblock, SIZE_BLOQUE, 1, fich);
+}
+
+void GrabarDatos(EXT_DATOS *memdatos, FILE *fich){
+   fseek(fich, 0, SEEK_SET);
+   fwrite(memdatos, SIZE_BLOQUE, 96, fich);
+}
+
+void Grabarinodosydirectorio(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos, FILE *fich){
+
 }
