@@ -180,3 +180,21 @@ int Renombrar(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos, char *nombrea
    directorio[idx].dir_nfich[LEN_NFICH - 1] = '\0';
    */
 }
+
+int Imprimir(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos, EXT_DATOS *memdatos, char *nombre){
+   int ino = BuscaFich(directorio, inodos, nombre);
+   if (ino < 0) {
+      printf("Error: fichero %s no encontrado\n", nombre);
+      return -1;
+   }
+   EXT_SIMPLE_INODE *in = &inodos->blq_inodos[ino];
+   unsigned int remaining = in->size_fichero;
+   for (int b = 0; b < MAX_NUMS_BLOQUE_INODO && remaining > 0; b++) {
+      if (in->i_nbloque[b] == NULL_BLOQUE) break;
+      unsigned int n = remaining > SIZE_BLOQUE ? SIZE_BLOQUE : remaining;
+      fwrite(memdatos[in->i_nbloque[b]].dato, 1, n, stdout);
+      remaining -= n;
+   }
+   printf("\n");
+   return 0;
+}
