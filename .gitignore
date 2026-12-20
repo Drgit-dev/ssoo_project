@@ -1,3 +1,4 @@
-test.c
 *.exe
+test.c
+input.txt
 particion_test.bin
