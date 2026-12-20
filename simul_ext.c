@@ -53,7 +53,7 @@ int main()
      
      
      memcpy(&ext_superblock,(EXT_SIMPLE_SUPERBLOCK *)&datosfich[0], SIZE_BLOQUE);
-     memcpy(&directorio,(EXT_ENTRADA_DIR *)&datosfich[3], SIZE_BLOQUE);
+     memcpy(directorio, &datosfich[3], sizeof(directorio));
      memcpy(&ext_bytemaps,(EXT_BLQ_INODOS *)&datosfich[1], SIZE_BLOQUE);
      memcpy(&ext_blq_inodos,(EXT_BLQ_INODOS *)&datosfich[2], SIZE_BLOQUE);
      memcpy(&memdatos,(EXT_DATOS *)&datosfich[4],MAX_BLOQUES_DATOS*SIZE_BLOQUE);
@@ -110,17 +110,16 @@ void Grabarinodosydirectorio(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos
    fseek(fich, 2 * SIZE_BLOQUE, SEEK_SET);
    fwrite(inodos, SIZE_BLOQUE, 1, fich);
    fseek(fich, 3 * SIZE_BLOQUE, SEEK_SET);
-   fwrite(directorio, SIZE_BLOQUE, 1, fich);
+   fwrite(directorio, sizeof(EXT_ENTRADA_DIR), MAX_FICHEROS, fich);
 }
 
 void Printbytemaps(EXT_BYTE_MAPS *ext_bytemaps){
    printf("Inodos: ");
    for (int i = 0; i < MAX_INODOS; i++)
       printf("%d", ext_bytemaps->bmap_inodos[i]);
-   printf("\n");
-   
-   printf("Bloques: ");
-   for (int b = 0; b < MAX_BLOQUES_DATOS; b++)
+      
+   printf("\nBloques: ");
+   for (int b = 0; b < MAX_BLOQUES_PARTICION; b++)
       printf("%d", ext_bytemaps->bmap_bloques[b]);
    printf("\n");
 }
@@ -191,8 +190,10 @@ int Imprimir(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos, EXT_DATOS *mem
    unsigned int remaining = in->size_fichero;
    for (int b = 0; b < MAX_NUMS_BLOQUE_INODO && remaining > 0; b++) {
       if (in->i_nbloque[b] == NULL_BLOQUE) break;
+      int abs_b = in->i_nbloque[b];
+      int rel_b = abs_b - PRIM_BLOQUE_DATOS;
       unsigned int n = remaining > SIZE_BLOQUE ? SIZE_BLOQUE : remaining;
-      fwrite(memdatos[in->i_nbloque[b]].dato, 1, n, stdout);
+      fwrite(memdatos[rel_b].dato, 1, n, stdout);
       remaining -= n;
    }
    printf("\n");
